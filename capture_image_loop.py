@@ -14,6 +14,15 @@ assert os.path.normpath(CAMERA_PATH) == CAMERA_PATH
 SCRIPT_PATH = os.path.normpath(os.path.realpath(__file__))
 OUTPUT_PATH = os.path.normpath(CAMERA_PATH + "/roll")
 
+print_ = print
+
+
+# noinspection PyShadowingBuiltins
+def print(*args, **kwargs):
+    print_("[{date}]".format(
+        date=dt.datetime.now().isoformat(),
+    ), *args, **kwargs)
+
 
 def capture_image(cam: pygame.camera.Camera, save: bool) -> None:
     img = cam.get_image()
