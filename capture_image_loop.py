@@ -9,8 +9,10 @@ import pygame.camera
 
 from camera_config import *
 
+assert os.path.normpath(CAMERA_PATH) == CAMERA_PATH
+
 SCRIPT_PATH = os.path.normpath(os.path.realpath(__file__))
-OUTPUT_PATH = os.path.normpath(os.path.dirname(SCRIPT_PATH) + "/out")
+OUTPUT_PATH = os.path.normpath(CAMERA_PATH + "/roll")
 
 
 def capture_image(cam: pygame.camera.Camera, save: bool) -> None:
@@ -23,14 +25,19 @@ def capture_image(cam: pygame.camera.Camera, save: bool) -> None:
     # Save image as file.
     current_time = time.time()
     current_time_dt = dt.datetime.utcfromtimestamp(current_time)
-    current_time_ms = int(current_time * 1000)
-    img_filename = "{}.jpg".format(current_time_ms)
-    img_fullpath = os.path.normpath("{output_path}/{year}/{month}/{day}/{hour}/{base_name}".format(
+    img_filename = "{}.jpg".format(
+        current_time_dt.isoformat(
+            sep="-",
+            timespec="microseconds",
+        ).replace(":", "-").replace(".", "-"),
+    )
+    img_fullpath = os.path.normpath("{output_path}/{year}/{month}/{day}/{hour}/{minute}/{base_name}".format(
         output_path=OUTPUT_PATH,
         year=current_time_dt.year,
         month=current_time_dt.month,
         day=current_time_dt.day,
         hour=current_time_dt.hour,
+        minute=current_time_dt.minute,
         base_name=img_filename,
     ))
     img_dir_name = os.path.dirname(img_fullpath)
