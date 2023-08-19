@@ -96,6 +96,14 @@ def main():
         try:
             shutil.rmtree(subdir_path)
             print("Removed tree: {}".format(subdir_path))
+
+            parent_path = subdir_path
+            while True:
+                parent_path = os.path.dirname(parent_path)
+                if parent_path.endswith("/roll"):
+                    break
+                os.rmdir(parent_path)
+                print("Removed emtpy folder: {}".format(parent_path))
         except Exception as ex:
             print("Removal failed due to {}: {}".format(type(ex).__name__, ex))
 
