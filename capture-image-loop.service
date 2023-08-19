@@ -1,0 +1,15 @@
+[Unit]
+Description=Pygame Capture Image Loop Script (pygame-capture-image)
+After=network.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5s
+User=toy
+WorkingDirectory=/home/pygame-capture-image
+ExecStart=/usr/bin/python3 /home/pygame-capture-image/capture_image_loop.py
+
+[Install]
+WantedBy=multi-user.target
+
