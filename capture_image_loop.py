@@ -40,15 +40,17 @@ def capture_image(cam: pygame.camera.Camera, save: bool) -> None:
             timespec="microseconds",
         ).replace(":", "-").replace(".", "-"),
     )
-    img_fullpath = os.path.normpath("{output_path}/{year}/{month}/{day}/{hour}/{minute}/{base_name}".format(
-        output_path=OUTPUT_PATH,
-        year=current_time_dt.year,
-        month=current_time_dt.month,
-        day=current_time_dt.day,
-        hour=current_time_dt.hour,
-        minute=current_time_dt.minute,
-        base_name=img_filename,
-    ))
+    img_fullpath = os.path.normpath(
+        "{output_path}/{year}/{month:02d}/{day:02d}/{hour:02d}/{minute:02d}/{base_name}".format(
+            output_path=OUTPUT_PATH,
+            year=current_time_dt.year,
+            month=current_time_dt.month,
+            day=current_time_dt.day,
+            hour=current_time_dt.hour,
+            minute=current_time_dt.minute,
+            base_name=img_filename,
+        )
+    )
     img_dir_name = os.path.dirname(img_fullpath)
 
     try:
